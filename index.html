@@ -2,722 +2,1058 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>New SEBI Mutual Fund Rules 2026 – What Investors Should Know</title>
+  <title>SEBI Mutual Fund Changes 2026 – Simple Guide for Investors</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="Simple explanation of SEBI's new mutual fund classification rules 2026, including Life Cycle Funds, discontinuation of solution-oriented schemes, stricter equity rules, and what investors should do."
+    content="A clean, mobile-friendly explainer of SEBI's new mutual fund classification rules 2026, including Life Cycle Funds, equity changes, and what investors should do."
   />
   <style>
+    /* ============ Base + Theme ============ */
     :root {
-      --primary: #1b4b82;
-      --primary-light: #e7f0fb;
-      --accent: #f4a024;
-      --bg: #f7f7f9;
-      --text: #222222;
-      --muted: #666666;
-      --card-bg: #ffffff;
-      --border: #dddddd;
-      --success: #1a8f4c;
+      --bg: #050816;
+      --bg-elevated: #070b1e;
+      --bg-card: #0b1023;
+      --bg-soft: #11172d;
+      --primary: #4f8cff;
+      --primary-soft: rgba(79, 140, 255, 0.18);
+      --accent: #ffb547;
+      --text-main: #f6f7fb;
+      --text-muted: #a2acc7;
+      --border-subtle: rgba(227, 233, 255, 0.08);
+      --border-strong: rgba(227, 233, 255, 0.16);
+      --success: #3ed690;
+      --danger: #ff6b81;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-soft: 0 18px 40px rgba(2, 6, 23, 0.55);
+      --shadow-card: 0 14px 30px rgba(8, 12, 34, 0.65);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #101631 0, #050816 45%)
+        fixed;
+      color: var(--text-main);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Fluid type scale using clamp() for modern responsive typography */
+    h1 {
+      font-size: clamp(1.8rem, 2.4vw + 1.2rem, 2.4rem);
+    }
+
+    h2 {
+      font-size: clamp(1.1rem, 1.1vw + 0.9rem, 1.4rem);
+    }
+
+    h3 {
+      font-size: clamp(0.95rem, 0.7vw + 0.8rem, 1.1rem);
+    }
+
+    p,
+    li {
+      font-size: clamp(0.9rem, 0.4vw + 0.8rem, 1rem);
+    }
+
+    /* ============ Layout ============ */
     .page {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 28px;
     }
 
-    header {
-      background: linear-gradient(135deg, #163963, #1b4b82);
-      color: #ffffff;
-      padding: 24px 18px 28px;
-      border-radius: 12px;
-      margin-top: 12px;
+    @media (min-width: 1024px) {
+      .page {
+        padding: 26px 20px 40px;
+      }
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(0, 3.1fr) minmax(0, 1.9fr);
+      gap: 18px;
+      margin-top: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 880px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ============ Header / Hero ============ */
+    header.hero {
       position: relative;
       overflow: hidden;
+      border-radius: 24px;
+      padding: 20px 18px 20px;
+      background: radial-gradient(
+          circle at top left,
+          rgba(109, 176, 255, 0.24),
+          transparent 55%
+        ),
+        radial-gradient(
+          circle at top right,
+          rgba(255, 181, 71, 0.22),
+          transparent 45%
+        ),
+        linear-gradient(135deg, #050816 0%, #050816 52%, #070b1e 100%);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(143, 188, 255, 0.22);
+      backdrop-filter: blur(22px);
     }
 
-    header::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.22), transparent 70%);
-      opacity: 0.7;
+    @media (min-width: 880px) {
+      header.hero {
+        padding: 22px 22px 22px;
+      }
     }
 
-    .brand-line {
+    .hero-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
       margin-bottom: 10px;
-      position: relative;
-      z-index: 1;
+      align-items: center;
     }
 
-    .logo-text {
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    .brand-name {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      font-size: 0.78rem;
-      color: #d7e7ff;
+      color: #c8d6ff;
+      font-weight: 600;
     }
 
-    .tagline {
-      font-size: 0.78rem;
-      color: #c5ddff;
-      text-align: right;
+    .brand-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(218, 230, 255, 0.3);
+      padding: 3px 9px;
+      background: rgba(6, 13, 36, 0.76);
     }
 
-    header h1 {
-      margin: 4px 0 6px;
-      font-size: 1.5rem;
-      line-height: 1.3;
-      position: relative;
-      z-index: 1;
-    }
-
-    header p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: #e3eeff;
-      position: relative;
-      z-index: 1;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      color: #fdfdfd;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      margin-top: 10px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .key-points-card {
-      background: var(--card-bg);
-      border-radius: 10px;
-      padding: 16px 14px;
-      margin-top: 14px;
-      box-shadow: 0 10px 22px rgba(15, 25, 40, 0.08);
-      border: 1px solid rgba(12, 38, 73, 0.08);
-    }
-
-    .key-points-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-
-    .pill {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+      background: rgba(10, 185, 127, 0.12);
+      border: 1px solid rgba(62, 214, 144, 0.4);
+      color: #d1ffe6;
+      font-size: 0.78rem;
       margin-bottom: 6px;
     }
 
-    .key-list {
-      padding-left: 18px;
-      margin: 6px 0 0;
-      font-size: 0.9rem;
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(62, 214, 144, 0.35);
     }
 
-    .key-list li {
-      margin-bottom: 4px;
+    .hero h1 {
+      margin: 4px 0 5px;
+      letter-spacing: 0.01em;
     }
 
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.5fr);
-      gap: 16px;
-      margin-top: 16px;
+    .hero-subtitle {
+      color: var(--text-muted);
+      margin: 0 0 6px;
     }
 
-    .section-card {
-      background: var(--card-bg);
-      border-radius: 10px;
-      padding: 14px 14px;
-      border: 1px solid var(--border);
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid rgba(185, 203, 255, 0.22);
+      background: rgba(7, 12, 35, 0.85);
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      color: #e2e7ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #cfd8ff;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px 3px;
+      border-radius: 999px;
+      background: rgba(7, 13, 40, 0.82);
+      border: 1px solid rgba(158, 181, 255, 0.32);
+    }
+
+    .hero-meta-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(182, 201, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    /* ============ Summary / Cards ============ */
+    .summary-card {
+      margin-top: 14px;
+      padding: 14px 14px 12px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .summary-title-row h2 {
+      margin: 0;
+    }
+
+    .pill-soft {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.18);
+      border: 1px solid rgba(79, 140, 255, 0.55);
+      font-size: 0.78rem;
+      color: #d7e3ff;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+    }
+
+    .summary-list li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .summary-bullet {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-top: 7px;
+      background: rgba(79, 140, 255, 0.3);
+      border: 1px solid rgba(79, 140, 255, 0.9);
+    }
+
+    .impact-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(62, 214, 144, 0.65);
+      background: radial-gradient(
+        circle at left,
+        rgba(62, 214, 144, 0.12),
+        transparent 60%
+      );
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .impact-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #c8ffe1;
+      margin-bottom: 3px;
+    }
+
+    .impact-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+    }
+
+    /* ============ Left: How to use & Accordion ============ */
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 13px 12px;
       margin-bottom: 12px;
     }
 
-    .section-card h2 {
+    .panel h2 {
       margin-top: 0;
-      font-size: 1.02rem;
+      margin-bottom: 4px;
     }
 
-    .section-card p {
-      font-size: 0.9rem;
-      margin-bottom: 6px;
+    .panel p {
+      margin: 0;
+      color: var(--text-muted);
     }
 
-    .impact-note {
-      border-left: 3px solid var(--success);
-      padding-left: 10px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .step-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.82rem;
     }
 
-    .impact-note strong {
-      color: var(--success);
-      font-weight: 600;
+    .step-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(14, 23, 55, 0.9);
+      border: 1px solid rgba(159, 183, 255, 0.4);
+      color: #d6e1ff;
     }
 
+    /* Accordion */
     .accordion {
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .accordion-item {
-      border-radius: 8px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      margin-bottom: 8px;
       overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .accordion-item.open {
+      border-color: rgba(79, 140, 255, 0.7);
+      background: radial-gradient(
+          circle at left,
+          rgba(79, 140, 255, 0.16),
+          transparent 60%
+        ),
+        var(--bg-elevated);
     }
 
     .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 9px 11px;
+      cursor: pointer;
+      gap: 8px;
+      border: none;
+      background: transparent;
       width: 100%;
       text-align: left;
-      border: none;
-      background: #f3f6fb;
-      padding: 10px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      cursor: pointer;
+      color: inherit;
+    }
+
+    .accordion-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .accordion-title {
       font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .accordion-header span.main-title {
       font-weight: 600;
+      margin-bottom: 2px;
     }
 
-    .accordion-header span.subtitle {
-      display: block;
-      font-weight: 400;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
+    .accordion-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    .accordion-header .toggle {
-      margin-left: 8px;
-      font-size: 1.1rem;
+    .accordion-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(179, 198, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
       color: var(--primary);
+      background: rgba(11, 18, 46, 0.9);
+      flex-shrink: 0;
+      transform: rotate(0deg);
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(90deg);
     }
 
     .accordion-content {
       display: none;
-      padding: 10px 12px 11px;
-      font-size: 0.9rem;
-    }
-
-    .accordion-content h3 {
-      font-size: 0.9rem;
-      margin: 0 0 4px;
-    }
-
-    .accordion-content ul {
-      padding-left: 18px;
-      margin: 0 0 4px;
-    }
-
-    .accordion-content li {
-      margin-bottom: 3px;
+      padding: 0 11px 9px 11px;
+      border-top: 1px solid rgba(90, 106, 160, 0.35);
     }
 
     .accordion-item.open .accordion-content {
       display: block;
     }
 
-    .accordion-item.open .accordion-header {
-      background: #e7f0fb;
+    .accordion-section-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #c1cfff;
+      margin: 6px 0 2px;
     }
 
-    .accordion-item.open .accordion-header .toggle {
-      transform: rotate(90deg);
-    }
-
-    .side-card {
-      background: var(--card-bg);
-      border-radius: 10px;
-      padding: 12px 12px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .side-card h3 {
-      margin-top: 0;
-      font-size: 0.96rem;
-    }
-
-    .side-card ul {
+    .accordion-content ul {
+      margin: 4px 0 4px 0;
       padding-left: 18px;
-      margin: 4px 0 0;
+      color: var(--text-muted);
     }
 
-    .side-card li {
+    .accordion-content li {
+      margin-bottom: 3px;
+    }
+
+    /* ============ Right Column ============ */
+    .side-panel {
+      background: rgba(7, 11, 34, 0.94);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      padding: 13px 13px 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .side-panel h3 {
+      margin-top: 0;
+    }
+
+    .side-panel p {
+      color: var(--text-muted);
+      margin: 0 0 5px;
+    }
+
+    .side-panel ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(62, 214, 144, 0.12);
+      color: #cbffe7;
+      font-size: 0.78rem;
+      border: 1px solid rgba(62, 214, 144, 0.5);
       margin-bottom: 4px;
     }
 
-    .cta-box {
-      background: #163963;
-      color: #fdfdfd;
-      border-radius: 10px;
-      padding: 12px 12px;
-      margin-top: 8px;
-      font-size: 0.9rem;
-    }
-
-    .cta-box strong {
-      color: #ffffff;
-    }
-
-    .cta-button {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 7px 13px;
-      background: var(--accent);
-      color: #1b1507;
-      text-decoration: none;
-      font-size: 0.88rem;
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      font-weight: 600;
+      background: var(--success);
     }
 
+    .cta-card {
+      margin-top: 10px;
+      padding: 11px 11px 10px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(
+          circle at right,
+          rgba(255, 181, 71, 0.16),
+          transparent 65%
+        ),
+        #090f28;
+      border: 1px solid rgba(255, 201, 107, 0.5);
+    }
+
+    .cta-card strong {
+      color: #ffe7bb;
+    }
+
+    .cta-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffb547, #ff9f34);
+      color: #251201;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(180, 196, 255, 0.7);
+      background: transparent;
+      color: #d9e2ff;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .wa-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #25d366;
+    }
+
+    .contact-list {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #d0dcff;
+    }
+
+    .contact-list span.label {
+      color: var(--text-muted);
+    }
+
+    .contact-list a {
+      color: #c8d7ff;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* ============ Footer ============ */
     footer {
-      margin: 22px 0 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      margin-top: 20px;
       text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    .whatsapp {
-      color: #128c7e;
-      font-weight: 600;
-    }
-
-    @media (max-width: 720px) {
-      header {
-        padding: 18px 14px 22px;
-      }
-
-      header h1 {
-        font-size: 1.25rem;
-      }
-
-      .layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .section-card,
-      .side-card,
-      .key-points-card {
-        padding: 12px;
-      }
+    footer span {
+      color: #d1ddff;
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <header>
-      <div class="brand-line">
-        <div class="logo-text">Investing made Easy</div>
-        <div class="tagline">Simple explanations of important regulatory changes for mutual fund investors.</div>
+    <!-- Header / Hero -->
+    <header class="hero">
+      <div class="hero-row">
+        <div class="brand-pill">
+          <div class="brand-name">TrustEdge Wealth Management</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>SEBI mutual fund reclassification · 2026</span>
+          </div>
+          <div style="font-size:0.78rem; color:#dde6ff;">For existing and new mutual fund investors</div>
+        </div>
       </div>
-      <h1>New SEBI Mutual Fund Rules 2026 – What Investors Should Know</h1>
-      <p>
-        SEBI has refreshed how mutual fund schemes are classified. The aim is to make funds simpler to
-        understand, reduce portfolio overlap, and ensure that a fund’s category clearly matches its actual
-        investments.
+
+      <h1>SEBI Mutual Fund Changes 2026 – Simple Guide for Investors</h1>
+      <p class="hero-subtitle">
+        SEBI has updated how mutual fund schemes are grouped and defined. The idea is to make funds easier
+        to understand, reduce overlap and keep fund names aligned with what they actually invest in.
       </p>
-      <div class="badge">Effective from SEBI circular dated 26 February 2026 (implementation by AMCs over the next few months)</div>
+
+      <div class="chip-row">
+        <span class="chip">
+          <span class="chip-dot"></span>
+          New Life Cycle Funds for goals like retirement and children’s education
+        </span>
+        <span class="chip">
+          <span class="chip-dot"></span>
+          Stricter equity categories and overlap rules
+        </span>
+        <span class="chip">
+          <span class="chip-dot"></span>
+          Solution-oriented schemes being phased into new structure
+        </span>
+      </div>
+
+      <div class="hero-meta">
+        <span>
+          <span class="hero-meta-icon">ⓘ</span>
+          Circular issued Feb 2026 · AMCs realign schemes over the next few months
+        </span>
+        <span>
+          <span class="hero-meta-icon">✓</span>
+          You do not need to take any rushed action
+        </span>
+      </div>
     </header>
 
-    <div class="key-points-card">
-      <span class="pill">High-level summary</span>
-      <h2>Key changes in one view</h2>
-      <ul class="key-list">
-        <li>Mutual funds continue under broad buckets like Equity, Debt, Hybrid and Others, with a new Life Cycle Fund category for goals such as retirement and children’s education.</li>
-        <li>Equity schemes get 13 clearer sub-categories, higher minimum equity in certain styles and stricter rules on portfolio overlap.</li>
-        <li>Old “solution-oriented” retirement and children’s funds are being phased out and replaced or merged, mainly into goal-based Life Cycle Funds.</li>
-        <li>AMCs get a limited time window to realign schemes, so some existing funds may change their name, category or portfolio.</li>
-      </ul>
-      <div class="impact-note">
-        <strong>Investor impact:</strong> Overall, these changes are intended to reduce confusion,
-        avoid hidden duplication in portfolios and make it easier to compare funds within the same
-        category.
+    <!-- Summary card -->
+    <section class="summary-card">
+      <div class="summary-title-row">
+        <h2>Key changes in 30 seconds</h2>
+        <div class="pill-soft">High-level view</div>
       </div>
-    </div>
-
-    <div class="layout">
-      <div>
-        <div class="section-card">
-          <h2>How to use this page</h2>
-          <p>
-            To keep things simple, we first show you the big picture. If you want more detail,
-            click on any section below to see exactly what has changed and what it means for you
-            as an investor.
-          </p>
+      <ul class="summary-list">
+        <li>
+          <span class="summary-bullet"></span>
+          <span>
+            Mutual funds continue under broad buckets like Equity, Debt, Hybrid and Others, with a new
+            Life Cycle Fund category for long-term goals.
+          </span>
+        </li>
+        <li>
+          <span class="summary-bullet"></span>
+          <span>
+            Equity schemes get clearer sub-categories, higher minimum equity levels in some styles and
+            stricter rules on portfolio overlap.
+          </span>
+        </li>
+        <li>
+          <span class="summary-bullet"></span>
+          <span>
+            Old “solution-oriented” retirement and children’s funds are being phased out and will be
+            merged or reclassified, commonly into Life Cycle Funds or other suitable categories.
+          </span>
+        </li>
+        <li>
+          <span class="summary-bullet"></span>
+          <span>
+            AMCs have a defined window to realign schemes, so some existing funds may change their
+            name, category or portfolio mix.
+          </span>
+        </li>
+      </ul>
+      <div class="impact-banner">
+        <div class="impact-tag">
+          <span class="impact-tag-dot"></span>
+          <span>Investor impact – in simple terms</span>
         </div>
+        Overall, these changes are designed to reduce confusion, avoid hidden duplication in portfolios
+        and make comparisons between funds in the same category more meaningful.
+      </div>
+    </section>
 
-        <div class="accordion">
+    <div class="shell">
+      <!-- LEFT: How to use + Accordion -->
+      <main>
+        <section class="panel">
+          <h2>How to read this page</h2>
+          <p>
+            Start with the summary above. If you want more detail, open any section below to see
+            what has changed and what it means for you as an investor.
+          </p>
+          <div class="step-row">
+            <span class="step-pill">Step 1 – Scan the key changes</span>
+            <span class="step-pill">Step 2 – Open sections that apply to your funds</span>
+            <span class="step-pill">Step 3 – Book a review if you hold impacted schemes</span>
+          </div>
+        </section>
+
+        <section class="accordion" aria-label="SEBI mutual fund changes – detailed sections">
           <!-- 1) Overall framework -->
-          <div class="accordion-item">
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">1. New overall classification framework</span>
-                <span class="subtitle">Broad buckets remain, definitions inside are tighter and clearer.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">1. New overall classification framework</div>
+                <div class="accordion-subtitle">
+                  Broad buckets remain, but rules inside each bucket are tighter and more consistent.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
-                  SEBI continues with broad groups such as Equity, Debt, Hybrid and Others, but has
-                  introduced a new Life Cycle Fund category for long-term goals.
+                  SEBI continues with broad groups such as Equity, Debt, Hybrid and Others, and has added
+                  a dedicated Life Cycle Fund category for long-term goals.
                 </li>
                 <li>
                   Definitions and conditions inside each bucket, especially for equity and goal-based
-                  funds, have been refined so that fund categories are more consistent across AMCs.
+                  funds, are more clearly specified so that categories are comparable across AMCs.
                 </li>
                 <li>
-                  Solution-oriented schemes like retirement and children’s funds are now handled under
-                  this updated framework instead of being separate categories in the old format.
+                  Earlier solution-oriented schemes like retirement and children’s funds are now handled
+                  under this updated framework instead of being standalone categories.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  Comparing funds in the same category (for example, among equity funds) should become
-                  easier because they will follow more uniform rules.
+                  Comparing funds that belong to the same category should become easier because the
+                  category rules are more uniform.
                 </li>
                 <li>
-                  If you already hold goal-based schemes, they may be re-labelled or repositioned;
-                  we will review each affected scheme to ensure it still matches your financial goal.
+                  If you already hold goal-based schemes, they may be re-labelled or repositioned; we
+                  will review each affected scheme to ensure it still matches your financial objective.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
           <!-- 2) Equity schemes -->
-          <div class="accordion-item">
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">2. Equity funds – more clarity and stricter rules</span>
-                <span class="subtitle">13 equity categories, higher minimum equity and tighter overlap norms.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">2. Equity funds – more clarity and stricter rules</div>
+                <div class="accordion-subtitle">
+                  Clearer styles, higher minimum equity in some categories and tighter overlap limits.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
-                  There are now 13 well-defined equity sub-categories instead of the earlier structure,
-                  giving a clearer separation of styles such as large-cap, mid-cap, small-cap, flexi-cap,
-                  value, contra, focused and thematic/sectoral funds.
+                  Equity schemes are split into well-defined sub-categories, separating large-cap,
+                  mid-cap, small-cap, flexi-cap, focused, value/contra and thematic/sectoral funds more
+                  clearly.
                 </li>
                 <li>
-                  The mandatory minimum equity allocation has been increased or tightened for certain
-                  styles such as thematic/sectoral funds, focused funds, value/contra funds and some
-                  ELSS variants, keeping them predominantly invested in equities.
+                  Minimum equity allocation has been tightened for certain styles, such as thematic and
+                  sectoral funds, focused funds, value/contra funds and some ELSS variants, so these
+                  remain predominantly equity.
                 </li>
                 <li>
-                  SEBI has also tightened rules on portfolio overlap so that two funds in the same
-                  category cannot run almost identical portfolios, and there are specific caps on
-                  overlap for thematic and sectoral strategies.
+                  New rules on portfolio overlap restrict how similar two funds in the same category can
+                  be, and thematic/sectoral strategies have specific overlap caps.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  You get more predictable risk in equity funds because categories have clear minimum
-                  equity levels and better-defined mandates.
+                  Risk levels for equity funds should be more predictable because each category has a
+                  clearer minimum equity requirement and mandate.
                 </li>
                 <li>
-                  Holding multiple equity funds in the same category is less likely to result in
-                  “duplicate” portfolios; diversification across categories should work more as
-                  expected.
+                  When you hold multiple equity funds, you are less likely to end up with near-duplicate
+                  portfolios in the same category.
                 </li>
                 <li>
-                  In the short term, some schemes may see portfolio adjustments as AMCs align with
-                  the new rules; we will monitor this and suggest changes only if the fund’s character
-                  changes meaningfully.
+                  Some schemes may rebalance their portfolios while aligning with the new rules; we will
+                  track this and suggest changes only if the fund’s character changes significantly.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
           <!-- 3) Life Cycle Funds -->
-          <div class="accordion-item">
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">3. Life Cycle Funds – new goal-based category</span>
-                <span class="subtitle">Designed around age/goal-based asset allocation with glide paths and exit loads.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">3. Life Cycle Funds – new goal-based category</div>
+                <div class="accordion-subtitle">
+                  Age/goal-based asset allocation with predefined glide paths and exit rules.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
-                  SEBI has introduced a new Life Cycle Fund category to help investors plan for
-                  long-term goals such as retirement or children’s education using a pre-defined
-                  glide path.
+                  SEBI has introduced Life Cycle Funds to help investors plan for long-term goals such as
+                  retirement or children’s education using a pre-defined glide path.
                 </li>
                 <li>
-                  These funds can run for tenures in multiples of five years (for example 5, 10, 15,
-                  20, 25 or 30 years) and gradually reduce equity exposure as the goal date approaches.
+                  These funds are structured with tenures in multiples of five years (for example 5, 10,
+                  15, 20, 25 or 30 years) and gradually lower equity exposure as you approach the target
+                  date.
                 </li>
                 <li>
-                  A graded exit-load structure has been specified to discourage very early exits and
-                  encourage investors to stay invested for the intended goal horizon.
+                  A graded exit-load framework encourages investors to stay invested for the intended
+                  goal horizon rather than exiting too early.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  If you prefer a simple “auto-pilot” strategy where allocation automatically becomes
-                  more conservative as you near your goal, Life Cycle Funds can be a useful option.
+                  If you prefer an “auto-pilot” approach where allocation automatically becomes more
+                  conservative as your goal date nears, Life Cycle Funds can be a useful tool.
                 </li>
                 <li>
-                  If you currently hold retirement or children’s funds, they may be migrated or
-                  re-positioned into Life Cycle Funds or similar structures; we will check whether the
-                  new scheme still fits your goal or if an alternative is better.
+                  Existing retirement or children’s funds may be converted or merged into Life Cycle
+                  structures; we will check whether the new scheme still fits your needs or if an
+                  alternative is better.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          <!-- 4) Solution oriented discontinued -->
-          <div class="accordion-item">
+          <!-- 4) Solution oriented -->
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">4. Retirement & children’s funds – old categories being phased out</span>
-                <span class="subtitle">Solution-oriented schemes will be merged, reclassified or stopped for fresh subscriptions.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">
+                  4. Retirement & children’s funds – old categories being phased out
+                </div>
+                <div class="accordion-subtitle">
+                  Earlier solution-oriented categories will be merged, reclassified or closed to fresh subscriptions.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
-                  The earlier “solution-oriented” categories that specifically covered retirement
-                  and children’s funds are being discontinued as separate buckets.
+                  The separate “solution-oriented” categories for retirement and children’s funds are
+                  being discontinued under the new framework.
                 </li>
                 <li>
-                  Existing schemes in these categories will stop taking fresh subscriptions and must
-                  be merged with similar schemes or reclassified, often into Life Cycle Funds or other
-                  suitable categories.
+                  Existing schemes in these categories must be merged with similar schemes or
+                  reclassified, often into Life Cycle Funds or other appropriate categories.
                 </li>
                 <li>
-                  AMCs will carry out these mergers/changes over a defined timeline with regulatory
-                  approval and will send formal communication to affected investors.
+                  AMCs will implement these mergers and reclassifications over a defined timeline and
+                  must notify affected investors.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  Your existing investments do not disappear, but the fund name, category or asset
-                  mix may change; you will usually get an option to exit without load if you do not
-                  agree with the changes.
+                  Your investments remain intact, but the fund name, category or asset mix may change;
+                  in many cases you may get an exit option without load if you do not agree with the
+                  changes.
                 </li>
                 <li>
-                  We will review scheme-wise communication and confirm whether the “new” fund after
-                  reclassification still serves your original goal or whether a switch is recommended.
+                  We will review the communication for each impacted scheme and confirm whether the
+                  “new” version still serves your original goal or if switching is advisable.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
           <!-- 5) Debt funds -->
-          <div class="accordion-item">
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">5. Debt funds – new sectoral debt and refined norms</span>
-                <span class="subtitle">Standard debt buckets continue, with added sectoral debt and updated limits.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">5. Debt funds – added sectoral debt and refined norms</div>
+                <div class="accordion-subtitle">
+                  Standard maturity buckets continue with more clarity and a new sectoral debt option.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
-                  Familiar maturity-based debt categories such as liquid, ultra-short, short duration,
-                  corporate bond, gilt and dynamic bond continue with refined definitions.
+                  Familiar maturity-based categories such as liquid, ultra-short, short duration,
+                  corporate bond, gilt and dynamic bond funds continue with refined definitions.
                 </li>
                 <li>
-                  SEBI has allowed a specific “sectoral debt” category, enabling funds to invest more
-                  consciously in particular sectors within debt, within defined limits.
+                  A specific “sectoral debt” category has been introduced to allow more focused debt
+                  exposure to particular sectors, within defined limits.
                 </li>
                 <li>
-                  There are updated norms around credit quality, concentration and use of instruments
-                  like REITs/InvITs within certain schemes, to improve transparency and risk control.
+                  There are updated norms regarding credit quality, concentration and the use of
+                  instruments like REITs/InvITs in certain schemes to improve transparency and risk
+                  control.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  For most conservative investors in standard liquid or short-duration funds, the day-to-day
-                  impact is limited, but disclosures and risk labelling will improve.
+                  For most conservative investors in standard liquid or short-duration funds, day-to-day
+                  impact is small, but disclosure and risk labelling will be clearer.
                 </li>
                 <li>
-                  Sectoral debt funds may offer focused opportunities but also carry higher concentration
-                  risk, so these are suitable mainly for informed investors after a detailed discussion.
+                  Sectoral debt funds can offer targeted opportunities but also greater concentration
+                  risk, so they are suitable mainly after a detailed risk discussion.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
           <!-- 6) Hybrid & FoF -->
-          <div class="accordion-item">
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">6. Hybrid funds & Fund-of-Funds – fine-tuning</span>
-                <span class="subtitle">Hybrid categories remain, FoF structures get clearer limits.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">6. Hybrid funds & Fund-of-Funds – fine-tuning</div>
+                <div class="accordion-subtitle">
+                  Hybrid buckets remain, with clearer allocation bands and FoF structures.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
                   Existing hybrid categories such as conservative, balanced, aggressive, equity-savings,
                   multi-asset and arbitrage largely continue with clearer asset allocation bands.
                 </li>
                 <li>
-                  Additional rules have been specified for Fund-of-Funds (FoFs) so that there is
-                  less unnecessary layering and better clarity on what underlying funds they can hold.
+                  Additional conditions apply to Fund-of-Funds so that layering is controlled and it is
+                  clear what underlying funds they invest into.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  If you hold popular balanced or hybrid funds, you are likely to see continuity with
-                  some fine-tuning in how they maintain their equity and debt mix.
+                  If you hold popular balanced or hybrid funds, you will mostly see continuity, with some
+                  fine-tuning in how they manage the equity–debt mix.
                 </li>
                 <li>
-                  Over time, the product shelf should become cleaner, with fewer overlapping FoFs and
-                  more clear roles for each scheme within your asset allocation.
+                  Over time, there should be fewer overlapping FoFs and a cleaner product shelf, making
+                  each scheme’s role in your asset allocation easier to understand.
                 </li>
               </ul>
             </div>
-          </div>
+          </article>
 
-          <!-- 7) Timelines & what to do -->
-          <div class="accordion-item">
+          <!-- 7) Timelines & actions -->
+          <article class="accordion-item">
             <button class="accordion-header" type="button">
-              <span>
-                <span class="main-title">7. Timelines – what you should do now</span>
-                <span class="subtitle">AMCs realign over the next few months; no need for knee-jerk action.</span>
-              </span>
-              <span class="toggle">›</span>
+              <div class="accordion-main">
+                <div class="accordion-title">7. Timelines – what you should do now</div>
+                <div class="accordion-subtitle">
+                  AMCs realign over months, not days. Focus on informed review, not panic moves.
+                </div>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">›</div>
             </button>
             <div class="accordion-content">
-              <h3>What has changed?</h3>
+              <div class="accordion-section-label">What has changed?</div>
               <ul>
                 <li>
                   SEBI has given mutual fund houses a specific timeframe (around six months from the
-                  circular date) to align all existing schemes with the new categorisation rules.
+                  circular date) to bring all existing schemes in line with the new rules.
                 </li>
                 <li>
                   During this period, AMCs may rename schemes, change categories, merge overlapping
-                  schemes or adjust portfolios to comply with the new norms.
+                  schemes or adjust portfolios to comply with the framework.
                 </li>
               </ul>
-              <h3>What it means for you</h3>
+              <div class="accordion-section-label">What it means for you</div>
               <ul>
                 <li>
-                  You do not need to rush into any changes purely because of the headline news. It is
-                  better to wait for scheme-wise communication and then take considered decisions.
+                  There is no need for knee-jerk reactions based only on headlines. It is better to wait
+                  for scheme-wise communication and then decide.
                 </li>
                 <li>
-                  We will review each of your mutual fund holdings under the new framework and suggest
-                  changes only where your goal, risk profile or tax situation genuinely requires it.
+                  We will review your holdings under the new framework and recommend changes only where
+                  it genuinely improves alignment with your goals and risk profile.
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-      </div>
+          </article>
+        </section>
+      </main>
 
-      <!-- Right column: advisor message & contact -->
+      <!-- RIGHT: Advisor message + CTA -->
       <aside>
-        <div class="side-card">
+        <section class="side-panel">
+          <div class="status-chip">
+            <span class="status-dot"></span>
+            <span>We track these changes for you</span>
+          </div>
           <h3>Message from your advisor</h3>
           <p>
             These SEBI changes are meant to protect investors and bring more clarity, not to create
-            panic. We will handle the technical details and keep you informed of any important
-            action points.
+            panic. We will handle the technical details and keep you informed whenever any of your
+            funds are impacted.
           </p>
           <p>
-            If any of your funds are affected, you will receive communication from the fund house,
-            and we will also reach out wherever a review is required.
+            If any of your schemes are merged, renamed or re-categorised, you will receive a note from
+            the fund house — and we will also review whether any action is needed from your side.
           </p>
-        </div>
 
-        <div class="side-card">
-          <h3>What you can expect</h3>
+          <h3>What you can expect from us</h3>
           <ul>
-            <li>Scheme-wise review of your existing mutual fund portfolio under the new rules.</li>
-            <li>Clear explanation if any fund is merged, renamed or re-categorised.</li>
-            <li>Suggestions only where switching truly benefits your long-term goals.</li>
+            <li>Scheme-wise impact review of your existing mutual fund portfolio.</li>
+            <li>Simple explanation if any fund is merged, renamed or re-positioned.</li>
+            <li>Recommendations only where switching clearly benefits your long-term plan.</li>
           </ul>
-        </div>
 
-        <div class="cta-box">
-          <strong>Want a personalised review?</strong>
-          <p>
-            If you would like to see how these SEBI changes impact your own portfolio, you can
-            schedule a short review call or send your current fund list.
-          </p>
-          <p>
-            Email: kbsavingstock@gmail.com
-          </p>
-          
-        </div>
+          <div class="cta-card">
+            <strong>Want a personalised SEBI-changes review?</strong>
+            <p>
+              Share your current mutual fund list and we will map each scheme to the new framework,
+              highlighting which ones (if any) need attention.
+            </p>
+            <div class="cta-actions">
+              
+              <a href="mailto:youremail@example.com" class="btn-outline">
+                Email my statement
+              </a>
+            </div>
+            <div class="contact-list">
+              <div><span class="label">Email:</span> info@kbaiconsulting.com</div>
+            </div>
+          </div>
+        </section>
       </aside>
     </div>
 
     <footer>
-      This page is for investor education only and is based on SEBI’s circular on categorisation and
-      rationalisation of mutual fund schemes issued in February 2026. Please consult before making
-      any changes to your investments.
+      <span>Important:</span> This page is for investor education only and is based on SEBI’s circular
+      on categorisation and rationalisation of mutual fund schemes issued in February 2026. Please take
+      personalised advice before changing your investments.
     </footer>
   </div>
 
   <script>
-    // Simple accordion behaviour
+    // Modern, simple accordion: toggle each item independently
     document.addEventListener("DOMContentLoaded", function () {
-      var items = document.querySelectorAll(".accordion-item");
+      const items = document.querySelectorAll(".accordion-item");
 
-      items.forEach(function (item) {
-        var header = item.querySelector(".accordion-header");
-        header.addEventListener("click", function () {
+      items.forEach((item) => {
+        const header = item.querySelector(".accordion-header");
+        header.addEventListener("click", () => {
           item.classList.toggle("open");
         });
       });
